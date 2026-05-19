@@ -1,0 +1,185 @@
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root, .dark {
+  --background: 240 14% 6%;
+  --foreground: 240 5% 94%;
+  --card: 240 14% 10%;
+  --card-foreground: 240 5% 94%;
+  --card-border: 240 14% 15%;
+  --border: 240 14% 15%;
+  --input: 240 14% 18%;
+  --primary: 22 100% 60%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 195 100% 42%;
+  --secondary-foreground: 0 0% 100%;
+  --muted: 240 14% 14%;
+  --muted-foreground: 240 5% 50%;
+  --accent: 22 100% 60%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --ring: 22 100% 60%;
+  --radius: 0.5rem;
+  --popover: 240 14% 10%;
+  --popover-foreground: 240 5% 94%;
+  --popover-border: 240 14% 15%;
+  --sidebar: 240 14% 10%;
+  --sidebar-foreground: 240 5% 94%;
+  --sidebar-border: 240 14% 15%;
+  --sidebar-primary: 22 100% 60%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 240 14% 14%;
+  --sidebar-accent-foreground: 240 5% 94%;
+  --sidebar-ring: 22 100% 60%;
+  --chart-1: 22 100% 60%;
+  --chart-2: 195 100% 42%;
+  --chart-3: 142 71% 45%;
+  --chart-4: 48 96% 53%;
+  --chart-5: 0 84% 60%;
+}
+
+@layer base {
+  * { @apply border-border; }
+  body { @apply font-sans antialiased bg-background text-foreground; }
+}
+
+/* ── Slide-in moment card ── */
+@keyframes slideInLeft {
+  from { transform: translateX(-60px) scale(0.97); opacity: 0; }
+  to   { transform: translateX(0) scale(1); opacity: 1; }
+}
+
+/* ── Live dot pulse ── */
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.3; transform: scale(0.7); }
+}
+
+/* ── Typing dots ── */
+@keyframes bounceTyping {
+  0%, 80%, 100% { transform: translateY(0); }
+  40%           { transform: translateY(-8px); }
+}
+
+/* ── Confetti explosion ── */
+@keyframes confettiFly {
+  0%   { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(0) rotate(360deg); opacity: 0; }
+}
+
+/* ── Winner option glow ── */
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 6px hsla(22, 100%, 60%, 0.6); }
+  50%       { box-shadow: 0 0 22px hsla(22, 100%, 60%, 0.9), 0 0 45px hsla(22, 100%, 60%, 0.4); }
+}
+
+/* ── Spinner ── */
+@keyframes spinLoader {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Fade + slide up ── */
+@keyframes fadeSlideUp {
+  from { transform: translateY(14px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+/* ── Score digit flash (runs scored) ── */
+@keyframes scoreFlashRuns {
+  0%   { color: hsl(22, 100%, 60%); text-shadow: 0 0 20px hsl(22, 100%, 60%), 0 0 40px hsl(22, 100%, 60%); transform: scale(1.18); }
+  60%  { color: hsl(22, 100%, 70%); text-shadow: 0 0 10px hsl(22, 100%, 60%); transform: scale(1.06); }
+  100% { color: inherit; text-shadow: none; transform: scale(1); }
+}
+
+/* ── Score digit flash (wicket) ── */
+@keyframes scoreFlashWicket {
+  0%   { color: hsl(0, 84%, 60%); text-shadow: 0 0 20px hsl(0, 84%, 60%), 0 0 40px hsl(0, 84%, 60%); transform: scale(1.15); }
+  60%  { color: hsl(0, 84%, 65%); text-shadow: 0 0 10px hsl(0, 84%, 60%); transform: scale(1.05); }
+  100% { color: inherit; text-shadow: none; transform: scale(1); }
+}
+
+/* ── Wicket shockwave overlay ── */
+@keyframes wicketShockwave {
+  0%   { transform: scale(0.3); opacity: 0.9; border-width: 6px; }
+  100% { transform: scale(3.5); opacity: 0; border-width: 1px; }
+}
+
+/* ── Wicket screen flash ── */
+@keyframes wicketScreenFlash {
+  0%   { opacity: 0.18; }
+  40%  { opacity: 0.08; }
+  100% { opacity: 0; }
+}
+
+/* ── Ambient stadium breathe ── */
+@keyframes stadiumBreathe {
+  0%, 100% { opacity: 0.35; transform: scale(1); }
+  50%       { opacity: 0.55; transform: scale(1.04); }
+}
+
+/* ── Floating emoji rise ── */
+@keyframes emojiRise {
+  0%   { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+  60%  { opacity: 0.9; }
+  100% { transform: translateY(-140px) scale(1.5) rotate(var(--rot)); opacity: 0; }
+}
+
+/* ── Score pop (run added) ── */
+@keyframes scorePop {
+  0%   { transform: scale(1); }
+  30%  { transform: scale(1.22); }
+  60%  { transform: scale(0.96); }
+  100% { transform: scale(1); }
+}
+
+/* ── Momentum bar fill ── */
+@keyframes momentumFill {
+  from { width: var(--from-width, 0%); }
+  to   { width: var(--to-width, 50%); }
+}
+
+/* ── Panel glow (wicket) ── */
+@keyframes panelWicketGlow {
+  0%   { box-shadow: 0 0 0 0 hsla(0, 84%, 60%, 0); }
+  20%  { box-shadow: 0 0 30px 8px hsla(0, 84%, 60%, 0.35); }
+  100% { box-shadow: 0 0 0 0 hsla(0, 84%, 60%, 0); }
+}
+
+/* ── Skeleton shimmer ── */
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+/* ── Broadcast scan line ── */
+@keyframes scanLine {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+/* ── Utility classes ── */
+.animate-slideInLeft    { animation: slideInLeft 0.35s cubic-bezier(0.22,1,0.36,1) forwards; }
+.animate-pulseDot       { animation: pulseDot 1.5s infinite; }
+.animate-bounceTyping   { animation: bounceTyping 1.4s infinite ease-in-out both; }
+.animate-confettiFly    { animation: confettiFly 0.85s cubic-bezier(0.25,0.46,0.45,0.94) forwards; }
+.animate-glowPulse      { animation: glowPulse 2s infinite; }
+.animate-spinLoader     { animation: spinLoader 0.9s linear infinite; }
+.animate-fadeSlideUp    { animation: fadeSlideUp 0.4s cubic-bezier(0.22,1,0.36,1) forwards; }
+.animate-scoreFlashRuns { animation: scoreFlashRuns 0.9s ease-out forwards; }
+.animate-scoreFlashWicket { animation: scoreFlashWicket 0.9s ease-out forwards; }
+.animate-scorePop       { animation: scorePop 0.4s ease-out forwards; }
+.animate-wicketShockwave { animation: wicketShockwave 0.7s ease-out forwards; }
+.animate-wicketScreenFlash { animation: wicketScreenFlash 0.6s ease-out forwards; }
+.animate-emojiRise      { animation: emojiRise 1.6s ease-out forwards; }
+.animate-shimmer {
+  background: linear-gradient(90deg, hsl(240, 14%, 13%) 25%, hsl(240, 14%, 18%) 50%, hsl(240, 14%, 13%) 75%);
+  background-size: 400px 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+.animate-stadiumBreathe { animation: stadiumBreathe 4s ease-in-out infinite; }
+.animate-scanLine       { animation: scanLine 8s linear infinite; }
+.animate-panelWicketGlow { animation: panelWicketGlow 1.8s ease-out forwards; }
